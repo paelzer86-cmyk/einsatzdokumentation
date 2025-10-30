@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einsatzdokumentation Feuerwehr</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc2626">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 id="main-title">🔥 Einsatzdokumentation Feuerwehr</h1>
+            <div class="header-info">
+                <span id="current-time"></span>
+                <span id="current-date"></span>
+                <div class="button-group">
+                    <button class="settings-gear-btn" onclick="showSettingsPasswordModal()" title="Einstellungen öffnen">⚙️</button>
+                    <button class="close-btn" onclick="closeApplication()" title="Programm schließen">❌</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-section="home">🏠 Start</button>
+            <button class="nav-btn" data-section="mission">📝 Einsatz</button>
+            <button class="nav-btn" data-section="reports">📊 Berichte</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <div class="welcome-card">
+                    <h2>Willkommen bei der Einsatzdokumentation</h2>
+                    <p>Wählen Sie eine Option aus dem Menü</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="showSection('mission')">
+                        <span class="btn-icon">📝</span>
+                        <span class="btn-text">Neuer Einsatz</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('reports')">
+                        <span class="btn-icon">📊</span>
+                        <span class="btn-text">Berichte anzeigen</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Settings Password Modal (außerhalb der Sektionen) -->
+            <div id="settings-password-modal" class="form-overlay" style="display: none;">
+                <div class="form-container">
+                    <h3>🔒 Einstellungen gesichert</h3>
+                    <p>Geben Sie das Passwort ein, um die Einstellungen zu öffnen:</p>
+                    <form id="settings-password-form">
+                        <div class="form-group">
+                            <label for="settings-password">Passwort:</label>
+                            <input type="password" id="settings-password" placeholder="Passwort eingeben" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="hideSettingsPasswordModal()">Abbrechen</button>
+                            <button type="submit" class="btn-primary">Öffnen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Settings Content (außerhalb der Sektionen) -->
+            <div id="settings-content" class="settings-overlay" style="display: none;">
+                <div class="settings-container">
+                    <div class="settings-header">
+                        <h2>⚙️ Einstellungen</h2>
+                        <button class="close-btn" onclick="hideSettingsContent()" title="Einstellungen schließen">❌</button>
+                    </div>
+                    <div class="options-grid">
+                    <!-- Location Settings -->
+                    <div class="options-card collapsible">
+                        <div class="options-card-header collapsible-header" onclick="toggleCollapsible(this)">
+                            <h3>🏘️ Ortsname</h3>
+                            <span class="collapsible-icon">▼</span>
+                        </div>
+                        <div class="collapsible-content">
+                            <div class="form-group">
+                                <label for="location-name">Feuerwehr-Ortsname:</label>
+                                <input type="text" id="location-name" placeholder="z.B. Musterstadt" maxlength="50">
+                                <small style="color: #6b7280; font-size: 0.875rem;">Wird im Titel angezeigt: "Einsatzdokumentation Feuerwehr [Ortsname]"</small>
+                            </div>
+                            <button class="btn-primary" onclick="saveLocationSettings()">Speichern</button>
+                        </div>
+                    </div>
+
+                    <!-- Password Settings -->
+                    <div class="options-card collapsible">
+                        <div class="options-card-header collapsible-header" onclick="toggleCollapsible(this)">
+                            <h3>🔒 Passwörter</h3>
+                            <span class="collapsible-icon">▼</span>
+                        </div>
+                        <div class="collapsible-content">
+                            <!-- Einstellungen-Passwort -->
+                            <div class="password-section">
+                                <h4>🔐 Einstellungen-Passwort</h4>
+                                <div class="form-group">
+                                    <label for="settings-password-input">Aktuelles Passwort:</label>
+                                    <input type="password" id="settings-password-input" placeholder="Aktuelles Passwort" maxlength="50">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-settings-password">Neues Passwort:</label>
+                                    <input type="password" id="new-settings-password" placeholder="Neues Passwort" maxlength="50">
+                                </div>
+                                <button class="btn-primary" onclick="saveSettingsPassword()">Einstellungen-Passwort ändern</button>
+                            </div>
+
+                            <hr style="margin: 1.5rem 0; border: 1px solid #e5e7eb;">
+
+                            <!-- Lösch-Passwort -->
+                            <div class="password-section">
+                                <h4>🗑️ Lösch-Passwort</h4>
+                                <div class="form-group">
+                                    <label for="delete-password-input">Aktuelles Passwort:</label>
+                                    <input type="password" id="delete-password-input" placeholder="Aktuelles Passwort" maxlength="50">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-delete-password">Neues Passwort:</label>
+                                    <input type="password" id="new-delete-password" placeholder="Neues Passwort" maxlength="50">
+                                </div>
+                                <button class="btn-primary" onclick="saveDeletePassword()">Lösch-Passwort ändern</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Management -->
+                    <div class="options-card collapsible">
+                        <div class="options-card-header collapsible-header active" onclick="toggleCollapsible(this)">
+                            <h3>👥 Personalverwaltung</h3>
+                            <span class="collapsible-icon">▼</span>
+                        </div>
+                        <div class="collapsible-content expanded">
+                            <div class="personnel-actions">
+                                <button class="add-btn" onclick="showAddPersonnelForm()">+ Personal hinzufügen</button>
+                            </div>
+                            <div class="personnel-list" id="personnel-list">
+                                <!-- Personnel items will be dynamically added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mission Types Management -->
+                    <div class="options-card collapsible">
+                        <div class="options-card-header collapsible-header active" onclick="toggleCollapsible(this)">
+                            <h3>📋 Einsatzarten</h3>
+                            <span class="collapsible-icon">▼</span>
+                        </div>
+                        <div class="collapsible-content expanded">
+                            <div class="mission-types-actions">
+                                <button class="add-btn" onclick="showAddMissionTypeForm()">+ Einsatzart hinzufügen</button>
+                            </div>
+                            <div class="mission-types-list" id="mission-types-list">
+                                <!-- Mission types will be dynamically added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Functions Management -->
+                    <div class="options-card collapsible">
+                        <div class="options-card-header collapsible-header active" onclick="toggleCollapsible(this)">
+                            <h3>⚙️ Funktionen</h3>
+                            <span class="collapsible-icon">▼</span>
+                        </div>
+                        <div class="collapsible-content expanded">
+                            <div class="functions-actions">
+                                <button class="add-btn" onclick="showAddFunctionForm()">+ Funktion hinzufügen</button>
+                            </div>
+                            <div class="functions-list" id="functions-list">
+                                <!-- Functions will be dynamically added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicles Management -->
+                    <div class="options-card collapsible">
+                        <div class="options-card-header collapsible-header active" onclick="toggleCollapsible(this)">
+                            <h3>🚒 Fahrzeuge</h3>
+                            <span class="collapsible-icon">▼</span>
+                        </div>
+                        <div class="collapsible-content expanded">
+                            <div class="vehicles-actions">
+                                <button class="add-btn" onclick="showAddVehicleForm()">+ Fahrzeug hinzufügen</button>
+                            </div>
+                            <div class="vehicles-list" id="vehicles-list">
+                                <!-- Vehicles will be dynamically added here -->
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Add Personnel Form -->
+                <div id="add-personnel-form" class="form-overlay hidden">
+                    <div class="form-container">
+                        <h3>Personal hinzufügen</h3>
+                        <form id="personnel-form">
+                            <div class="form-group">
+                                <label for="personnel-firstname">Vorname:</label>
+                                <input type="text" id="personnel-firstname" autocomplete="given-name" inputmode="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="personnel-lastname">Nachname:</label>
+                                <input type="text" id="personnel-lastname" autocomplete="family-name" inputmode="text" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="hideAddPersonnelForm()">Abbrechen</button>
+                                <button type="submit" class="btn-primary">Hinzufügen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Add Mission Type Form -->
+                <div id="add-mission-type-form" class="form-overlay hidden">
+                    <div class="form-container">
+                        <h3>Einsatzart hinzufügen</h3>
+                        <form id="mission-type-form">
+                            <div class="form-group">
+                                <label for="mission-type-name">Einsatzart:</label>
+                                <input type="text" id="mission-type-name" placeholder="z.B. Brand, THL, Verkehrsunfall..." autocomplete="off" inputmode="text" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="hideAddMissionTypeForm()">Abbrechen</button>
+                                <button type="submit" class="btn-primary">Hinzufügen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Add Function Form -->
+                <div id="add-function-form" class="form-overlay hidden">
+                    <div class="form-container">
+                        <h3>Funktion hinzufügen</h3>
+                        <form id="function-form">
+                            <div class="form-group">
+                                <label for="function-name">Funktion:</label>
+                                <input type="text" id="function-name" placeholder="z.B. Einsatzleiter, Maschinist..." autocomplete="off" inputmode="text" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="hideAddFunctionForm()">Abbrechen</button>
+                                <button type="submit" class="btn-primary">Hinzufügen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Add Vehicle Form -->
+                <div id="add-vehicle-form" class="form-overlay hidden">
+                    <div class="form-container">
+                        <h3>Fahrzeug hinzufügen</h3>
+                        <form id="vehicle-form">
+                            <div class="form-group">
+                                <label for="vehicle-name">Fahrzeug:</label>
+                                <input type="text" id="vehicle-name" placeholder="z.B. KLF, LF 8/6, MTW..." autocomplete="off" inputmode="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle-callsign">Funkrufname:</label>
+                                <input type="text" id="vehicle-callsign" placeholder="z.B. Florian Schwanheim 1/10..." autocomplete="off" inputmode="text" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="hideAddVehicleForm()">Abbrechen</button>
+                                <button type="submit" class="btn-primary">Hinzufügen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mission Section -->
+            <section id="mission" class="content-section">
+                <div class="section-header">
+                    <h2>Einsatzbericht erstellen</h2>
+                </div>
+                
+                <form id="mission-form" class="mission-form">
+                    <div class="form-group">
+                        <label for="mission-type">Einsatzart:</label>
+                        <select id="mission-type" required>
+                            <option value="">Einsatzart wählen</option>
+                            <!-- Mission types will be dynamically loaded here -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mission-location">Einsatzort:</label>
+                        <input type="text" id="mission-location" placeholder="Straße, Ort" autocomplete="street-address" inputmode="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mission-description">Einsatzbeschreibung:</label>
+                        <textarea id="mission-description" placeholder="Kurze Beschreibung des Einsatzes" rows="3" inputmode="text"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mission-start-time">Einsatzbeginn:</label>
+                        <input type="datetime-local" id="mission-start-time" required>
+                        <small style="color: #6b7280; font-size: 0.875rem;">Einsätze können nur in der Vergangenheit erstellt werden</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mission-end-time">Einsatzende:</label>
+                        <input type="datetime-local" id="mission-end-time" required>
+                        <small style="color: #6b7280; font-size: 0.875rem;">Einsätze können nur in der Vergangenheit erstellt werden</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Einsatzdauer:</label>
+                        <div id="mission-duration-display" style="
+                            padding: 0.75rem;
+                            border: 1px solid #d1d5db;
+                            border-radius: 0.375rem;
+                            background-color: #f9fafb;
+                            font-size: 1rem;
+                            color: #374151;
+                            min-height: 2.5rem;
+                            display: flex;
+                            align-items: center;
+                        ">
+                            <span id="duration-text">Wird automatisch berechnet</span>
+                        </div>
+                        <small style="color: #6b7280; font-size: 0.875rem;">Wird automatisch aus Einsatzbeginn und -ende berechnet</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Eingesetzte Fahrzeuge und Personal:</label>
+                        <div class="vehicles-assignment" id="vehicles-assignment">
+                            <!-- Vehicles assignment will be dynamically added here -->
+                        </div>
+                        <button type="button" class="add-personnel-btn" onclick="showVehicleSelector()">
+                            + Fahrzeug hinzufügen
+                        </button>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="mission-notes">Besondere Vorkommnisse:</label>
+                        <textarea id="mission-notes" placeholder="Notizen, Besonderheiten..." rows="3" inputmode="text"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="clearMissionForm()">Zurücksetzen</button>
+                        <button type="submit" class="btn-primary">Einsatzbericht speichern</button>
+                    </div>
+                </form>
+
+                <!-- Vehicle Selector Modal -->
+                <div id="vehicle-selector" class="form-overlay hidden">
+                    <div class="form-container">
+                        <h3>Fahrzeug auswählen</h3>
+                        <div class="vehicle-selector-list" id="vehicle-selector-list">
+                            <!-- Available vehicles will be dynamically added here -->
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="hideVehicleSelector()">Abbrechen</button>
+                            <button type="button" class="btn-primary" onclick="confirmVehicleSelection()">Auswählen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personnel Selector Modal -->
+                <div id="personnel-selector" class="form-overlay hidden">
+                    <div class="form-container">
+                        <h3>Personal auswählen</h3>
+                        <div class="personnel-selector-list" id="personnel-selector-list">
+                            <!-- Available personnel will be dynamically added here -->
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="hidePersonnelSelector()">Abbrechen</button>
+                            <button type="button" class="btn-primary" onclick="handlePersonnelSelectionConfirm()">Auswählen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Function Assignment Modal -->
+                <div id="function-assignment" class="form-overlay hidden">
+                    <div class="form-container large">
+                        <h3>Funktionen zuweisen</h3>
+                        <p class="assignment-info">Weisen Sie jedem ausgewählten Personal eine Funktion zu:</p>
+                        
+                        <div class="function-assignment-list" id="function-assignment-list">
+                            <!-- Personnel with function assignments will be dynamically added here -->
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="hideFunctionAssignment()">Abbrechen</button>
+                            <button type="button" class="btn-primary" onclick="handleFunctionAssignmentConfirm()">Alle Funktionen zuweisen</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <div class="section-header">
+                    <h2>Einsatzberichte</h2>
+                    <button class="export-btn" onclick="exportReports()">📄 Exportieren</button>
+                </div>
+                
+                <div class="reports-list" id="reports-list">
+                    <!-- Reports will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Edit Mission Modal -->
+            <div id="edit-mission-modal" class="form-overlay hidden">
+                <div class="form-container large">
+                    <h3>Einsatzbericht bearbeiten</h3>
+                    <form id="edit-mission-form">
+                        <div class="form-group">
+                            <label for="edit-mission-type">Einsatzart:</label>
+                            <select id="edit-mission-type" required>
+                                <option value="">Einsatzart wählen</option>
+                                <!-- Mission types will be dynamically loaded here -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edit-mission-location">Einsatzort:</label>
+                            <input type="text" id="edit-mission-location" placeholder="Straße, Ort" autocomplete="street-address" inputmode="text" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edit-mission-description">Einsatzbeschreibung:</label>
+                            <textarea id="edit-mission-description" placeholder="Kurze Beschreibung des Einsatzes" rows="3" inputmode="text"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edit-mission-start-time">Einsatzbeginn:</label>
+                            <input type="datetime-local" id="edit-mission-start-time" required>
+                            <small style="color: #6b7280; font-size: 0.875rem;">Einsätze können nur in der Vergangenheit erstellt werden</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edit-mission-end-time">Einsatzende:</label>
+                            <input type="datetime-local" id="edit-mission-end-time" required>
+                            <small style="color: #6b7280; font-size: 0.875rem;">Einsätze können nur in der Vergangenheit erstellt werden</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Einsatzdauer:</label>
+                            <div id="edit-mission-duration-display" style="
+                                padding: 0.75rem;
+                                border: 1px solid #d1d5db;
+                                border-radius: 0.375rem;
+                                background-color: #f9fafb;
+                                font-size: 1rem;
+                                color: #374151;
+                                min-height: 2.5rem;
+                                display: flex;
+                                align-items: center;
+                            ">
+                                <span id="edit-duration-text">Wird automatisch berechnet</span>
+                            </div>
+                            <small style="color: #6b7280; font-size: 0.875rem;">Wird automatisch aus Einsatzbeginn und -ende berechnet</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Eingesetztes Personal:</label>
+                            <div class="personnel-assignment" id="edit-personnel-assignment">
+                                <!-- Personnel assignment will be dynamically added here -->
+                            </div>
+                            <button type="button" class="add-personnel-btn" onclick="showPersonnelSelectorForEdit()">
+                                + Personal hinzufügen
+                            </button>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="edit-mission-notes">Besondere Vorkommnisse:</label>
+                            <textarea id="edit-mission-notes" placeholder="Notizen, Besonderheiten..." rows="3" inputmode="text"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="hideEditMissionModal()">Abbrechen</button>
+                            <button type="submit" class="btn-primary">Änderungen speichern</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Mission Modal -->
+            <div id="delete-mission-modal" class="form-overlay hidden">
+                <div class="form-container">
+                    <h3>Einsatzbericht löschen</h3>
+                    <div class="delete-warning">
+                        <p><strong>⚠️ Achtung:</strong> Diese Aktion kann nicht rückgängig gemacht werden!</p>
+                        <p>Geben Sie das Passwort ein, um den Bericht zu löschen:</p>
+                    </div>
+                    <form id="delete-mission-form">
+                        <div class="form-group">
+                            <label for="delete-password">Passwort:</label>
+                            <input type="password" id="delete-password" placeholder="Passwort eingeben" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="hideDeleteMissionModal()">Abbrechen</button>
+                            <button type="submit" class="btn-danger">Bericht löschen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Feuerwehr Einsatzdokumentation v1.0</p>
+            <p>&copy; 2025 Sebastian Christmann. Alle Rechte vorbehalten.</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
