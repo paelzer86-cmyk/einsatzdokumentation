@@ -1,4 +1,4 @@
-# Service Worker für Offline-Funktionalität
+// Service Worker für Offline-Funktionalität
 const CACHE_NAME = 'firefighter-app-v1';
 const urlsToCache = [
     './',
