@@ -6,11 +6,13 @@ Eine Touchscreen-optimierte Web-Anwendung für die Erstellung von Feuerwehr-Eins
 
 - **Touchscreen-optimiert**: Große Buttons und intuitive Bedienung für Touchscreens
 - **Personalverwaltung**: Hinzufügen, Bearbeiten und Löschen von Feuerwehrpersonal mit Funktionen und Dienstgraden
-- **Einsatzberichte**: Erstellung von detaillierten Einsatzberichten mit Personalzuweisung
+- **Fahrzeugverwaltung**: Verwalten Sie Fahrzeuge mit Funkrufnamen
+- **Einsatzberichte**: Erstellung von detaillierten Einsatzberichten mit Personalzuweisung pro Fahrzeug
 - **Berichtsübersicht**: Anzeige aller erstellten Einsatzberichte
 - **Export-Funktion**: Export der Berichte als CSV-Datei
 - **Offline-Funktionalität**: Funktioniert auch ohne Internetverbindung
 - **Lokale Datenspeicherung**: Alle Daten werden lokal im Browser gespeichert
+- **Passwortschutz**: Gesicherte Einstellungen
 
 ## Installation und Start
 
@@ -25,19 +27,27 @@ Eine Touchscreen-optimierte Web-Anwendung für die Erstellung von Feuerwehr-Eins
 ## Verwendung
 
 ### Personal verwalten
-1. Klicken Sie auf "Personal" in der Navigation
-2. Klicken Sie auf "Personal hinzufügen"
-3. Füllen Sie Name, Funktion und Dienstgrad aus
-4. Speichern Sie das Personal
+1. Klicken Sie auf das Einstellungs-Zahnrad oben rechts
+2. Geben Sie das Passwort ein (Standard: feuerwehr123)
+3. Wählen Sie "Personalverwaltung"
+4. Klicken Sie auf "Personal hinzufügen"
+5. Füllen Sie Vor- und Nachname aus
+6. Speichern Sie das Personal
+
+### Fahrzeuge verwalten
+1. Öffnen Sie die Einstellungen
+2. Wählen Sie "Fahrzeuge"
+3. Fügen Sie Fahrzeuge mit Namen und Funkrufnamen hinzu
 
 ### Einsatzbericht erstellen
 1. Klicken Sie auf "Einsatz" in der Navigation
 2. Füllen Sie alle Pflichtfelder aus:
    - Einsatzart
    - Einsatzort
-   - Einsatzzeit
-3. Fügen Sie Personal hinzu
-4. Speichern Sie den Bericht
+   - Einsatzbeginn und Einsatzende
+3. Wählen Sie Fahrzeuge aus
+4. Weisen Sie Personal den Fahrzeugen zu
+5. Speichern Sie den Bericht
 
 ### Berichte anzeigen
 1. Klicken Sie auf "Berichte" in der Navigation
@@ -50,7 +60,7 @@ Eine Touchscreen-optimierte Web-Anwendung für die Erstellung von Feuerwehr-Eins
 - **CSS3**: Responsive Design mit Touch-Optimierung
 - **JavaScript**: Lokale Datenspeicherung mit localStorage
 - **Service Worker**: Offline-Funktionalität
-- **PWA**: Progressive Web App für bessere Performance
+- **PWA**: Progressive Web App für Installation auf Android
 
 ## Browser-Unterstützung
 
@@ -72,4 +82,4 @@ Bei Problemen oder Fragen wenden Sie sich an den Systemadministrator.
 ---
 **Version 1.0** - Entwickelt für Feuerwehr-Einsatzdokumentation
 
-**Copyright © 2024 Sebastian Christmann. Alle Rechte vorbehalten.**
+**Copyright © 2025 Sebastian Christmann. Alle Rechte vorbehalten.**
